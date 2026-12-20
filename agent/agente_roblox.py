@@ -149,7 +149,8 @@ def montar_declaracoes_mcp(mcp_tools: list[Any]) -> list[types.FunctionDeclarati
     """Converte ferramentas do servidor MCP para FunctionDeclaration com schema limpo."""
     declaracoes = []
     for tool in mcp_tools:
-        raw_schema = tool.inputSchema if isinstance(tool.inputSchema, dict) else {}
+        schema_attr = getattr(tool, "input_schema", None) or getattr(tool, "inputSchema", None)
+        raw_schema = schema_attr if isinstance(schema_attr, dict) else {}
         schema_limpo = limpar_schema(raw_schema)
         if not schema_limpo:
             schema_limpo = {"type": "object", "properties": {}}
@@ -174,7 +175,7 @@ def formatar_resultado_mcp(result: Any) -> str:
         else:
             partes.append(str(item))
     texto = "\n".join(partes).strip()
-    if getattr(result, "isError", False):
+    if getattr(result, "is_error", False) or getattr(result, "isError", False):
         return f"Erro da ferramenta MCP: {texto or 'erro desconhecido'}"
     return texto or "Executado com sucesso."
 
