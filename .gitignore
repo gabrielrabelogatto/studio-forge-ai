@@ -1,0 +1,25 @@
+# Segredos e chaves de API (NUNCA subir para o GitHub!)
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Roblox Studio temporários
+*.rbxl.lock
+*.rbxlx.lock
+
+# IDEs e Sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
